@@ -1,0 +1,23 @@
+// Cloudflare Worker: OAuth session + GitHub content API proxy.
+// Bind a KV namespace named SESSIONS. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET as Worker secrets.
+// Configure OAuth callback: https://YOUR-WORKER.workers.dev/auth/callback
+const OWNER="Hemanth2403", REPO="Hemanth2403.github.io", BRANCH="main", ALLOWED="Hemanth2403";
+const COOKIE="hn_admin_session";
+function cors(origin){return {"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Credentials":"true","Vary":"Origin","Access-Control-Allow-Headers":"Content-Type","Access-Control-Allow-Methods":"GET,POST,PUT,OPTIONS"}}
+function cookie(v,maxAge){return COOKIE+"="+v+"; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age="+maxAge}
+function getCookie(req){return (req.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="))?.slice(COOKIE.length+1)}
+async function json(data,status=200,headers={}){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json",...headers}})}
+async function gh(path,token,opts={}){return fetch("https://api.github.com"+path,{...opts,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","User-Agent":"Hemanth-Website-CMS",...(opts.headers||{})}})}
+export default {async fetch(req,env){
+ const url=new URL(req.url),origin="https://hemanth2403.github.io",headers=cors(origin);
+ if(req.method==="OPTIONS")return new Response(null,{headers});
+ if(url.pathname==="/auth/login"){const state=crypto.randomUUID();await env.SESSIONS.put("state:"+state,"1",{expirationTtl:600});const cb=url.origin+"/auth/callback";return Response.redirect("https://github.com/login/oauth/authorize?client_id="+env.GITHUB_CLIENT_ID+"&redirect_uri="+encodeURIComponent(cb)+"&scope=repo&state="+state,302)}
+ if(url.pathname==="/auth/callback"){const state=url.searchParams.get("state");if(!state||!await env.SESSIONS.get("state:"+state))return new Response("Invalid login state", {status:400});await env.SESSIONS.delete("state:"+state);const exchange=await fetch("https://github.com/login/oauth/access_token",{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({client_id:env.GITHUB_CLIENT_ID,client_secret:env.GITHUB_CLIENT_SECRET,code:url.searchParams.get("code")})});const auth=await exchange.json();if(!auth.access_token)return new Response("GitHub authentication failed",{status:401});const me=await gh("/user",auth.access_token);const user=await me.json();if(!me.ok||user.login!==ALLOWED)return new Response("This GitHub account is not authorised.",{status:403});const sid=crypto.randomUUID();await env.SESSIONS.put("session:"+sid,JSON.stringify({token:auth.access_token,login:user.login}),{expirationTtl:28800});return new Response(null,{status:302,headers:{Location:origin+"/admin/", "Set-Cookie":cookie(sid,28800)}})}
+ if(url.pathname==="/api/logout"&&req.method==="POST"){const sid=getCookie(req);if(sid)await env.SESSIONS.delete("session:"+sid);return json({ok:true},200,{...headers,"Set-Cookie":cookie("",0)})}
+ if(url.pathname.startsWith("/api/")){const sid=getCookie(req),raw=sid&&await env.SESSIONS.get("session:"+sid);if(!raw)return json({error:"Sign in again."},401,headers);const session=JSON.parse(raw);
+  if(url.pathname==="/api/me")return json({login:session.login},200,headers);
+  if(url.pathname==="/api/content"&&req.method==="GET"){const r=await gh("/repos/"+OWNER+"/"+REPO+"/contents/content/site.json?ref="+BRANCH,session.token);if(r.status===404)return json({content:{}},200,headers);const file=await r.json();if(!r.ok)return json({error:"Could not read site content."},r.status,headers);return json({content:JSON.parse(atob(file.content.replace(/\n/g,""))),sha:file.sha},200,headers)}
+  if(url.pathname==="/api/content"&&req.method==="PUT"){const body=await req.json();if(!body||typeof body.content!=="object"||Array.isArray(body.content))return json({error:"Invalid content payload."},400,headers);const path="/repos/"+OWNER+"/"+REPO+"/contents/content/site.json";const old=await gh(path+"?ref="+BRANCH,session.token);let sha;if(old.ok)sha=(await old.json()).sha;const payload={message:"Update website content from admin dashboard",content:btoa(unescape(encodeURIComponent(JSON.stringify(body.content,null,2)))),branch:BRANCH,...(sha?{sha}:{})};const saved=await gh(path,session.token,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await saved.json();if(!saved.ok)return json({error:result.message||"GitHub rejected the update."},saved.status,headers);return json({ok:true,commit:result.commit?.html_url},200,headers)}
+ }
+ return new Response("Not found",{status:404});
+}};

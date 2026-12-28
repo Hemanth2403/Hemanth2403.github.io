@@ -1,0 +1,12 @@
+{
+  "home": {
+    "headline": "Hemanth",
+    "intro": "A curious mind, learning as I go. A space for cybersecurity, public service, ideas, photographs and moments worth remembering.",
+    "profileImage": "assets/hemanth.webp"
+  },
+  "about": {},
+  "writings": { "items": [] },
+  "photography": { "items": [] },
+  "cyberlog": { "items": [] },
+  "scrapbook": { "items": [] }
+}
