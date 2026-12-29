@@ -285,3 +285,22 @@ footer a:hover{color:var(--accent)}
   .cyberlog-card-list .article-card-summary h2{font-size:1.15rem}
   .cyberlog-card-list .article-card-summary .card-excerpt{font-size:14px}
 }
+
+/* Writings and Cyberlog: restrained monochrome reading style. */
+.page p,
+.page .lead,
+.page .article-card-summary .card-excerpt,
+.article-page p,
+.article-page .article-deck,
+.article-page .article-card-body p { color:#171717 !important; }
+.page .article-card,
+.page .article-card:visited,
+.page .article-card h2,
+.page .article-card .card-action,
+.article-page a:not(.back-home),
+.article-page a:not(.back-home):visited { color:#171717; }
+.article-page a:not(.back-home),
+.article-page a:not(.back-home):visited { text-decoration:none; }
+.article-page a:not(.back-home):hover { color:#444; text-decoration:none; }
+.page .article-card,
+.page .article-card .card-excerpt { text-decoration:none; }
