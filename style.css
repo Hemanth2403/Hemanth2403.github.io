@@ -171,12 +171,12 @@ footer a:hover{color:var(--accent)}
 }
 
 
-/* Writings/Cyberlog card grid: stable rectangular cards with responsive wrapping. */
+/* Writings/Cyberlog: portrait-style vertical cards in a responsive grid. */
 .article-card-grid{
   display:grid;
   width:100%;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:18px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
   align-items:stretch;
   margin:28px 0 0;
 }
@@ -185,30 +185,46 @@ footer a:hover{color:var(--accent)}
   box-sizing:border-box;
   width:100%;
   min-width:0;
-  min-height:100%;
-  height:auto;
+  min-height:340px;
+  height:100%;
   margin:0;
   padding:0;
-  align-self:stretch;
   border:1px solid var(--line);
   border-radius:12px;
   background:transparent;
   overflow:hidden;
 }
 .article-card-grid > details.article-card > summary.article-card-summary{
-  display:block;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
   box-sizing:border-box;
-  min-height:100%;
-  padding:18px 16px;
+  min-height:340px;
+  height:100%;
+  padding:22px 20px;
 }
-.article-card-grid .article-card-summary h2{font-size:19px;line-height:1.35;overflow-wrap:anywhere}
-.article-card-grid .article-card-summary .card-excerpt{font-size:14px;line-height:1.65}
-.article-card-grid .article-card-body{padding:18px 16px 8px}
-.article-card-grid > details.article-card[open] > summary.article-card-summary{min-height:0}
+.article-card-grid .article-card-summary h2{
+  font-size:20px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+  margin:12px 0;
+}
+.article-card-grid .article-card-summary .card-excerpt{
+  font-size:14px;
+  line-height:1.7;
+}
+.article-card-grid .article-card-summary .card-action{margin-top:auto;padding-top:22px}
+.article-card-grid .article-card-body{padding:20px 20px 10px}
+.article-card-grid > details.article-card[open] > summary.article-card-summary{
+  min-height:0;
+  height:auto;
+}
 @media(max-width:1050px){
   .article-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
-  .article-card-grid{grid-template-columns:minmax(0,1fr);gap:14px}
-  .article-card-grid > details.article-card > summary.article-card-summary{padding:18px}
+  .article-card-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .article-card-grid > details.article-card,
+  .article-card-grid > details.article-card > summary.article-card-summary{min-height:280px}
+  .article-card-grid > details.article-card > summary.article-card-summary{padding:20px}
 }
