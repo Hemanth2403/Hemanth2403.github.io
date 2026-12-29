@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Adaptive Moving Target Defense Platform (AMTDP): a project journal by Hemanth Naik exploring risk-aware, adaptive cybersecurity defence.">
+<meta name="author" content="Hemanth Naik"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://hemanth2403.github.io/projects/adaptive-moving-target-defense-platform.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Hemanth Naik"><meta property="og:title" content="Adaptive Moving Target Defense Platform (AMTDP) — Hemanth Naik"><meta property="og:description" content="Exploring how a network can adapt its defensive posture as threats emerge, rather than relying only on static security controls."><meta property="og:url" content="https://hemanth2403.github.io/projects/adaptive-moving-target-defense-platform.html">
+<title>Adaptive Moving Target Defense Platform (AMTDP) — Hemanth Naik</title><link rel="stylesheet" href="../style.css?v=project-journal-1">
+<style>
+.article-page{max-width:780px;margin:auto;padding:40px 24px 70px}
+.article-deck{font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.6;color:#66685f;margin:1.1rem 0 1.5rem}
+.article-byline{font-size:.9rem;color:#777;margin:0 0 1.7rem}
+.article-card-body p{font-size:16px;line-height:1.78;margin:0 0 .95rem!important}
+.article-card-body h2{margin:1.8rem 0 .65rem!important;font-size:1.3rem;line-height:1.35}
+.article-end{border-top:1px solid #e5e5e5;margin-top:2rem;padding-top:1.1rem;color:#666}
+@media(max-width:600px){.article-page{padding:26px 18px 50px}.article-card-body p{font-size:15px;line-height:1.75;margin-bottom:.85rem!important}.article-card-body h2{margin-top:1.55rem!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Adaptive Moving Target Defense Platform (AMTDP)","author":{"@type":"Person","name":"Hemanth Naik","url":"https://hemanth2403.github.io/"},"datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://hemanth2403.github.io/projects/adaptive-moving-target-defense-platform.html","description":"A project journal exploring risk-aware, adaptive cyber defence through moving target defense."}</script>
+</head><body><main class="article-page">
+<a class="back-home" href="../about.html">← Back to About</a>
+<p class="eyebrow">PROJECT NOTES · CYBERSECURITY · ADAPTIVE DEFENCE</p><h1>Adaptive Moving Target Defense Platform (AMTDP)</h1>
+<p class="article-deck">What if a network did not have to remain predictable to an attacker? AMTDP explores a more adaptive approach to defending digital environments.</p>
+<p class="article-byline">A project journal by <strong>Hemanth Naik</strong></p>
+<article class="article-card-body">
+<p>Most traditional security controls are designed to protect systems through known configurations, access rules and monitoring. These controls remain essential, but a network that stays unchanged can also become easier for an attacker to study. Once an adversary understands its structure and exposed services, they may be able to look for weaknesses and plan around the defences in place.</p>
+<p>The Adaptive Moving Target Defense Platform (AMTDP) is my semester project exploring a different idea: make the defensive environment less predictable, and allow its response to change as the risk changes.</p>
+<h2>Moving beyond a static perimeter</h2>
+<p>Moving Target Defense (MTD) is based on changing selected elements of a system or network so that an attacker has a harder time relying on a fixed view of the environment. Instead of treating defence as a configuration that never changes, the approach considers controlled changes to network exposure and paths as part of the security strategy.</p>
+<p>AMTDP takes this idea towards an adaptive, risk-aware platform. The goal is not to change everything continuously or disrupt legitimate users. It is to explore when a defensive adjustment may be justified, what action is proportionate, and how the system can verify that the change has had the intended effect.</p>
+<h2>From activity to risk</h2>
+<p>A central part of the project is understanding activity within a controlled network. Events such as unusual connection attempts, scanning behaviour and unexpected access patterns can provide signals that deserve investigation. Those signals need context before they become a response.</p>
+<p>The platform's proposed risk model considers factors such as threat severity, confidence in the observed activity, the importance of the affected asset and potential business impact. This helps distinguish an event that should simply be recorded from one that may warrant a stronger defensive action.</p>
+<h2>Adapting the defence</h2>
+<p>Depending on the assessed risk, the platform explores controlled responses such as changing virtual IP or port mappings, applying firewall restrictions, redirecting suspicious traffic towards decoy resources, or isolating a session for further review. These are possible response strategies within the project design, not a claim that every action is suitable for every environment.</p>
+<p>Any adaptive action needs safeguards. Legitimate services must remain available, changes should be logged, and there should be a way to reverse a decision if it causes an unintended effect. Rollback, auditability and human oversight are therefore important parts of the design rather than afterthoughts.</p>
+<h2>Where AI fits</h2>
+<p>The project also explores how lightweight machine-learning techniques could assist with assessing suspicious activity. A proposed approach uses a compact CNN-based model to estimate maliciousness confidence, with that signal contributing to a broader risk assessment.</p>
+<p>AI is intended to support prioritisation, not make unchecked security decisions. The surrounding logic still needs clear thresholds, explainable factors and controlled response policies. This balance matters because an inaccurate automated response can affect availability just as surely as an attack can.</p>
+<h2>Building and evaluating the idea</h2>
+<p>The working direction for the project includes Python and FastAPI for application logic, scikit-learn for machine-learning experiments, Docker and WSL2 for the development environment, and Streamlit for an accessible interface. The emphasis is on bringing monitoring, risk assessment and response into one understandable workflow.</p>
+<p>Evaluation is just as important as the response itself. The project considers how adaptive defence could be compared with static and periodically changing configurations, looking at whether it can disrupt suspicious activity while keeping legitimate operations stable. Measures such as detection quality, response time, service impact and the effort required to recover from a change can help make that comparison meaningful.</p>
+<h2>What I want to learn from AMTDP</h2>
+<p>AMTDP brings together several areas that interest me: network security, threat management, incident response and applied AI. More importantly, it highlights that effective defence is not simply about reacting quickly. It is about making a measured decision, understanding its impact and retaining control over the environment.</p>
+<p>This project is an exploration of how adaptive security can complement established controls. Its larger question is simple: can a system become harder to attack without becoming harder to operate?</p>
+</article>
+<p class="article-end">Part of my ongoing project and learning journal.</p>
+<footer><a href="../about.html">← Back to About</a></footer></main>
+<script data-goatcounter="https://hemanth2403.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
