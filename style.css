@@ -304,3 +304,18 @@ footer a:hover{color:var(--accent)}
 .article-page a:not(.back-home):hover { color:#444; text-decoration:none; }
 .page .article-card,
 .page .article-card .card-excerpt { text-decoration:none; }
+
+
+/* Homepage latest Cyberlog story: horizontal bordered feature box, monochrome text. */
+.home-cyberlog{margin-top:30px}
+.home-cyberlog-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.home-cyberlog-heading h2{margin:5px 0 0;font-size:25px;color:#171717}
+.home-cyberlog-heading > a{color:#171717;text-decoration:none;font-size:12px;white-space:nowrap}
+.home-cyberlog-heading > a:hover{text-decoration:underline}
+.home-cyberlog-item{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:100%;min-height:170px;padding:22px 24px;border:1px solid #dcdad3;border-radius:10px;background:#fff;color:#171717!important;text-decoration:none!important;transition:border-color .2s,transform .2s}
+.home-cyberlog-item:hover{border-color:#777;transform:translateY(-2px);color:#171717!important}
+.home-cyberlog-date{font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.1em;color:#171717!important}
+.home-cyberlog-title{font-family:"Playfair Display",serif;font-size:clamp(19px,2.2vw,23px);line-height:1.35;color:#171717!important}
+.home-cyberlog-description{font-size:13px;line-height:1.7;color:#171717!important;max-width:620px}
+.home-cyberlog-arrow{margin-top:auto;padding-top:8px;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.08em;color:#171717!important}
+@media(max-width:600px){.home-cyberlog{margin-top:24px}.home-cyberlog-heading{align-items:flex-start;flex-direction:column;gap:6px}.home-cyberlog-item{min-height:160px;padding:19px}.home-cyberlog-heading h2{font-size:23px}}
