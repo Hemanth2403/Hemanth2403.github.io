@@ -102,3 +102,26 @@ footer a:hover{color:var(--accent)}
   .longform p:not(.meta){font-size:15px;line-height:1.85;margin-bottom:18px}
   .longform h3{font-size:22px;margin-top:31px}
 }
+
+
+/* Scrapbook bookshelf */
+.scrapbook-shelf,.quote-shelf{margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.scrapbook-shelf h2,.quote-shelf h2{font-size:25px;margin:8px 0 22px}
+.scrapbook-book{margin:0}
+.scrapbook-book a{display:block;width:min(100%,310px);margin:0 auto;background:#f2f1ed}
+.scrapbook-book img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;box-shadow:0 10px 28px rgba(35,34,30,.09)}
+.scrapbook-book figcaption{text-align:center;margin:12px auto 0;display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.scrapbook-book figcaption span{font-family:'Playfair Display',serif;font-size:16px}
+.scrapbook-book figcaption small{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.quote-shelf{margin-top:58px}
+.quote-shelf blockquote{max-width:590px;margin:18px auto 8px;text-align:center;font-family:'Playfair Display',serif;font-size:clamp(21px,3vw,27px);line-height:1.55;color:#56574f}
+.quote-credit{text-align:center;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;margin:0 0 28px!important}
+.quote-book a{width:min(100%,240px)}
+.quote-book img{max-height:340px}
+@media(max-width:600px){
+  .scrapbook-shelf,.quote-shelf{margin-top:38px;padding-top:20px}
+  .scrapbook-shelf h2,.quote-shelf h2{font-size:23px}
+  .scrapbook-book a{width:min(100%,280px)}
+  .quote-book a{width:min(100%,210px)}
+  .quote-shelf blockquote{font-size:21px}
+}
