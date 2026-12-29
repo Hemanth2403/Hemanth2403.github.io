@@ -3,45 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A scrapbook of books, little discoveries, meaningful moments and things worth keeping.">
+  <meta name="description" content="A personal collection of books, ideas and discoveries.">
   <title>Scrapbook — Hemanth Naik</title>
-  <link rel="stylesheet" href="style.css?v=scrapbook-bookshelf-1">
+  <link rel="stylesheet" href="style.css?v=bokify-inspired-scrapbook">
 </head>
-<body>
-  <main class="page">
+<body class="scrapbook-page">
+  <main class="page scrapbook-store">
     <a class="back-home" href="index.html">← Home</a>
-    <p class="eyebrow">ODDS & ENDS</p>
-    <h1>Scrapbook.</h1>
-    <p class="lead">Little discoveries, meaningful moments, links, fragments and memories that don’t quite fit anywhere else.</p>
+    <section class="scrapbook-hero">
+      <div>
+        <p class="eyebrow">THE PERSONAL LIBRARY · EST. 2026</p>
+        <h1>A world between the pages.</h1>
+        <p class="scrapbook-intro">A curated collection of books, ideas, and discoveries — gathering stories and perspectives that stay with me long after the last page.</p>
+        <a class="scrapbook-explore" href="#collection">Explore the collection <span>↓</span></a>
+      </div>
+      <div class="scrapbook-hero-art" aria-hidden="true">
+        <span class="hero-orbit orbit-one"></span><span class="hero-orbit orbit-two"></span>
+        <span class="hero-book hero-book-back"></span><span class="hero-book hero-book-front"></span>
+        <span class="hero-spark">✳</span>
+      </div>
+    </section>
 
-    <section class="scrapbook-shelf" aria-labelledby="bookshelf-heading">
-      <p class="meta">On the bookshelf</p>
-      <h2 id="bookshelf-heading">Books that make you pause.</h2>
-      <div class="scrapbook-book-row" aria-label="Bookshelf. Select a book to lift it from the shelf.">
+    <section class="scrapbook-collection" id="collection" aria-labelledby="collection-title">
+      <div class="scrapbook-section-head">
+        <div><p class="eyebrow">THE READING SHELF</p><h2 id="collection-title">Books worth keeping close.</h2></div>
+        <span class="scrapbook-count">02 BOOKS</span>
+      </div>
+      <div class="scrapbook-book-row" aria-label="Book collection. Select a cover to lift it and reveal its note.">
         <article class="scrapbook-book" data-book="bharat">
           <button class="scrapbook-book-trigger" type="button" aria-expanded="false" aria-controls="book-detail-bharat">
             <span class="scrapbook-cover-wrap"><img src="https://rupapublications.co.in/images/1726217819.jpg" alt="Front cover of Why Bharat Matters by S. Jaishankar"></span>
-            <span class="scrapbook-book-caption"><strong>Why Bharat Matters</strong><small>S. Jaishankar</small></span>
+            <span class="scrapbook-book-caption"><strong>Why Bharat Matters</strong><small>S. Jaishankar</small><em>GEOPOLITICS · INDIA</em></span>
           </button>
           <div class="scrapbook-book-detail" id="book-detail-bharat" hidden>
             <p class="meta">A perspective on India</p>
             <p>Reflections on India's place in a changing world, its choices, and the ideas shaping its future.</p>
-            <a href="https://rupapublications.co.in/book/why-bharat-matters" target="_blank" rel="noopener noreferrer">View book ↗</a>
+            <a href="https://rupapublications.co.in/book/why-bharat-matters" target="_blank" rel="noopener noreferrer">Discover this book ↗</a>
           </div>
         </article>
         <article class="scrapbook-book" data-book="prince">
           <button class="scrapbook-book-trigger" type="button" aria-expanded="false" aria-controls="book-detail-prince">
             <span class="scrapbook-cover-wrap"><img src="https://cdn.penguin.co.in/wp-content/uploads/2025/11/9780143476733.jpg" alt="Cover of The Little Prince by Antoine de Saint-Exupéry"></span>
-            <span class="scrapbook-book-caption"><strong>The Little Prince</strong><small>Antoine de Saint-Exupéry</small></span>
+            <span class="scrapbook-book-caption"><strong>The Little Prince</strong><small>Antoine de Saint-Exupéry</small><em>FICTION · PHILOSOPHY</em></span>
           </button>
           <div class="scrapbook-book-detail" id="book-detail-prince" hidden>
             <p class="meta">A line worth keeping</p>
             <p>“It is only with the heart that one can see rightly; what is essential is invisible to the eye.”</p>
-            <a href="https://www.penguin.co.in/book/the-little-prince/" target="_blank" rel="noopener noreferrer">View book ↗</a>
+            <a href="https://www.penguin.co.in/book/the-little-prince/" target="_blank" rel="noopener noreferrer">Discover this book ↗</a>
           </div>
         </article>
       </div>
-      <p class="scrapbook-hint">Tap a cover to lift it from the shelf.</p>
+      <p class="scrapbook-hint">Select a book cover to lift it from the shelf and reveal a note.</p>
+    </section>
+    <section class="scrapbook-note">
+      <p class="eyebrow">A NOTE TO SELF</p>
+      <p>Some books give you answers. The best ones leave you with better questions.</p>
     </section>
   </main>
   <footer><span>© Hemanth Naik</span><span><a href="index.html">Home</a></span></footer>
@@ -55,10 +71,9 @@
           const shouldOpen = trigger.getAttribute('aria-expanded') !== 'true';
           books.forEach((other) => {
             const otherTrigger = other.querySelector('.scrapbook-book-trigger');
-            const otherDetail = other.querySelector('.scrapbook-book-detail');
             otherTrigger.setAttribute('aria-expanded', 'false');
             other.classList.remove('is-selected');
-            otherDetail.hidden = true;
+            other.querySelector('.scrapbook-book-detail').hidden = true;
           });
           if (shouldOpen) {
             trigger.setAttribute('aria-expanded', 'true');
