@@ -169,3 +169,16 @@ footer a:hover{color:var(--accent)}
  .home-feature-card .article-card-summary h2{font-size:1.15rem}
  .home-feature-card .article-card-summary .card-excerpt{font-size:14px}
 }
+
+
+/* Responsive card grid: four across on wide screens, then wrap to new rows. */
+.article-card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start;margin-top:28px}
+.article-card-grid>.article-card{width:100%;min-width:0;margin:0;height:100%}
+.article-card-grid .article-card-summary{padding:18px 16px}
+.article-card-grid .article-card-summary h2{font-size:19px;overflow-wrap:anywhere}
+.article-card-grid .article-card-summary .card-excerpt{font-size:13px;line-height:1.65}
+.article-card-grid .article-card-body{padding:18px 16px 8px}
+.article-card-grid .longform.article-card .article-card-summary h2{font-size:19px}
+.article-card-grid .longform.article-card .article-card-summary .card-excerpt{font-size:15px}
+@media(max-width:1050px){.article-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.article-card-grid{grid-template-columns:1fr;gap:14px}.article-card-grid .article-card-summary{padding:18px}}
