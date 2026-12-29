@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hemanth Naik examines why AI-era cybersecurity must account for human error, excessive agent permissions, layered controls and accountable human judgment.">
+<meta name="author" content="Hemanth Naik"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://hemanth2403.github.io/writings/articles/security-ai-era-human-error.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Hemanth Naik"><meta property="og:title" content="Security in the AI Era Must Account for Human Error — Hemanth Naik"><meta property="og:description" content="AI agents are changing how work gets done. Security must evolve beyond a human approval checkbox to layered controls, clear accountability and meaningful review.">
+<meta property="og:url" content="https://hemanth2403.github.io/writings/articles/security-ai-era-human-error.html">
+<title>Security in the AI Era Must Account for Human Error — Hemanth Naik</title>
+<link rel="stylesheet" href="../../style.css?v=newslog-ai-human-error-1">
+<style>.article-page{max-width:780px;margin:auto;padding:40px 24px 70px}.article-deck{font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.6;color:#66685f;margin:1.25rem 0 2rem}.article-card-body{padding:0}.article-card-body p{line-height:1.85;margin:0 0 1.25rem}.article-card-body h2{margin:2.2rem 0 .8rem;font-size:1.35rem}.article-byline{font-size:.9rem;color:#777;margin:0 0 2rem}.article-source{border-top:1px solid #e5e5e5;padding-top:1rem;margin-top:2rem}@media(max-width:600px){.article-page{padding:26px 18px 50px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Security in the AI Era Must Account for Human Error","author":{"@type":"Person","name":"Hemanth Naik","url":"https://hemanth2403.github.io/"},"datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://hemanth2403.github.io/writings/articles/security-ai-era-human-error.html","description":"An independent analysis of human error, AI agent permissions, layered security controls and accountable human judgment."}</script>
+</head>
+<body><main class="article-page">
+<a class="back-home" href="../index.html">← Back to NewsLog()</a>
+<p class="eyebrow">AI & CYBERSECURITY · 29 DEC 2026</p>
+<h1>Security in the AI Era Must Account for Human Error</h1>
+<p class="article-deck">AI agents can move faster than people can review. The answer is not to remove humans from security, but to reserve human judgment for consequential decisions and make the machines check one another along the way.</p>
+<p class="article-byline">By <strong>Hemanth Naik</strong> · 6 min read</p>
+<article class="article-card-body">
+<p>For years, organisations have been told to keep a human in the loop. A person reviews an alert, approves a transaction or signs off on a system change. It sounds reassuring. But as AI agents begin writing code, changing configurations, handling customer information and coordinating workflows, a difficult question emerges: can a human meaningfully supervise work that is being produced and reviewed at machine speed?</p>
+
+<p>The problem is not that people have become irrelevant. It is that approval alone is a weak security control. People can be rushed, distracted, deceived or presented with so much activity that meaningful scrutiny becomes impossible. Attackers have always understood this. Phishing, impersonation, credential theft and social engineering succeed by turning ordinary human behaviour into an entry point. AI adds speed and scale to both sides of that equation.</p>
+
+<h2>The human remains part of the attack surface</h2>
+<p>AI adoption does not make familiar risks disappear. An employee can still approve a malicious request, disclose credentials to an impersonator or grant an application more access than it needs. A compromised vendor account can still become a route into a larger organisation. What changes is the potential reach of the mistake: an over-privileged agent may act across repositories, cloud resources, internal tools or sensitive datasets before anyone notices.</p>
+
+<p>That is why organisations should treat AI agents as identities with capabilities, permissions and an operational footprint—not as harmless productivity features. Every agent should have a defined purpose, a named owner and access limited to the minimum required for its task. Credentials should be scoped, short-lived where practical, and monitored like other privileged identities.</p>
+
+<h2>“Human in the loop” needs a better design</h2>
+<p>A human approval prompt is not automatically a meaningful safeguard. If the person approving an action cannot understand its impact, if requests arrive too frequently, or if the same person is expected to review every low-risk operation, approval can become a reflex rather than a decision.</p>
+
+<p>A stronger model separates routine checks from decisions that carry real consequences. Automated controls can validate whether an action follows policy, whether the requested permissions are excessive, whether code or configuration changes introduce known risks, and whether the operation falls outside an agent's authorised scope. Human review should be reserved for exceptions, high-impact changes and actions that are difficult to reverse.</p>
+
+<p>In other words, people should own judgment—not be used as a rubber stamp for every machine-generated step.</p>
+
+<h2>Build security in layers, not at the final click</h2>
+<p>AI-enabled workflows need multiple independent checks. A practical design can include three layers:</p>
+<p><strong>1. Prevent:</strong> Enforce policy at the point of action. Block prohibited operations, restrict sensitive data access and require explicit boundaries for tools an agent can call.</p>
+<p><strong>2. Verify:</strong> Use a separate control or review agent to assess whether the proposed action complies with policy. The reviewer should not simply inherit the same unchecked assumptions and permissions as the agent doing the work.</p>
+<p><strong>3. Escalate:</strong> Route exceptions and irreversible or high-impact actions to an accountable human decision-maker. Record the reason, approver and scope of every exception.</p>
+
+<p>These layers are not a substitute for conventional security engineering. They complement identity and access management, endpoint protection, secure software development, logging, change control and incident response. A second AI agent can make mistakes too; independent policy enforcement and conventional controls remain essential.</p>
+
+<h2>Accountability must follow the action</h2>
+<p>When an AI agent changes a production setting or handles sensitive information, an organisation should be able to answer basic questions: Who initiated the task? Which agent acted? What permissions did it have? What policy allowed the action? What data did it access? Which checks ran? Who approved an exception?</p>
+
+<p>Without this trail, incident investigation becomes guesswork. Audit logs should capture the initiating identity, agent identity, tool calls, relevant inputs and outputs, policy decisions, approvals and resulting changes. Logs themselves must be protected against tampering and should avoid unnecessarily collecting sensitive content.</p>
+
+<p>Ownership also needs to be explicit. Assign a business or technical owner to each agent, define who can approve exceptions, and periodically review whether the agent still needs its current permissions. Responsibility cannot be delegated to a model simply because the model performed the work.</p>
+
+<h2>Third-party AI expands the boundary</h2>
+<p>Many AI workflows depend on external models, plugins, data processors and software vendors. The security boundary therefore extends beyond the organisation's own infrastructure. Procurement and vendor-risk reviews should ask where prompts and customer data are processed, whether information is retained or used for training, how subprocessors are governed, how access is controlled, and how incidents are reported.</p>
+
+<p>These questions should be answered contractually and technically, not through marketing assurances alone. Organisations should map data flows, minimise what they share, test deletion and retention commitments, and reassess vendors when their models or subprocessors change.</p>
+
+<h2>What security teams should do now</h2>
+<p>Start with an inventory of AI agents and connected applications. Identify their owners, business purpose, data access, credentials and available tools. Classify actions by impact and reversibility. Then apply least privilege, strong authentication, approval gates for sensitive operations, independent validation, continuous monitoring and tested rollback procedures.</p>
+
+<p>Security teams should also run realistic exercises: a compromised agent credential, a malicious instruction hidden in retrieved content, an unauthorised data export, or an agent attempting an out-of-policy change. The goal is to discover whether controls stop the action, whether alerts reach the right people and whether the organisation can reconstruct what happened.</p>
+
+<h2>The goal is responsible autonomy</h2>
+<p>AI can make organisations faster, but speed without boundaries can multiply the consequences of a small mistake. Human error will not disappear when more work is delegated to agents; it may simply take new forms—an unsafe instruction, an excessive permission, a careless exception or an approval made without enough context.</p>
+
+<p>The next generation of cybersecurity should not rely on a person watching every action. It should make safe actions easy, unsafe actions difficult, exceptions visible and accountability clear. Let machines perform repeatable checks at machine speed. Let people make the decisions that require context, responsibility and judgment. That is a more credible foundation for trust in the AI era.</p>
+
+<p class="meta article-source">Further reading · <a href="https://www.cio.com/article/4256966/we-need-security-for-the-ai-era-that-accounts-for-human-error.html" target="_blank" rel="noopener noreferrer">Sam Udotong, CIO — “We need security for the AI era that accounts for human error”</a>, published 7 December 2026. This NewsLog article is an independently written analysis and commentary; it does not reproduce the original article.</p>
+</article>
+<footer><a href="../index.html">Back to NewsLog()</a></footer>
+</main>
+<script data-goatcounter="https://hemanth2403.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
