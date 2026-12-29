@@ -7,94 +7,77 @@
 <title>Visual.log | Hemanth Naik</title>
 <link rel="stylesheet" href="style.css">
 <style>
-.visual-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:28px 0 38px}
-.visual-count{font:11px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.timeline{position:relative;margin:36px 0 0;padding-left:25px;border-left:1px solid #dedbd2}
-.log-entry{position:relative;margin:0 0 20px}
-.log-entry:before{content:"";position:absolute;left:-31px;top:25px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--accent);box-shadow:0 0 0 5px var(--paper)}
-.log-entry details{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;transition:border-color .25s,box-shadow .25s}
-.log-entry details[open]{border-color:#d7c8b9;box-shadow:0 10px 30px rgba(35,34,30,.045)}
-.log-entry summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px}
-.log-entry summary::-webkit-details-marker{display:none}
-.log-entry summary:focus-visible,.photo-button:focus-visible,.lightbox-close:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.log-date{display:block;font:11px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.log-title{font:500 23px/1.25 'Playfair Display',serif;color:var(--ink)}
-.log-sub{font-size:13px;color:var(--muted);margin-top:5px}
-.log-toggle{font:11px 'DM Mono',monospace;color:var(--accent);white-space:nowrap}
-.log-toggle:after{content:"＋";display:inline-block;margin-left:8px;transition:transform .25s}
-details[open] .log-toggle:after{content:"−"}
-.log-content{padding:0 22px 24px;animation:reveal .35s ease both}
-@keyframes reveal{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
-.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.photo-card{min-width:0}
-.photo-button{display:block;width:100%;padding:0;border:0;background:#f1f0eb;border-radius:7px;overflow:hidden;cursor:zoom-in;text-align:left}
-.photo-button img{display:block;width:100%;height:clamp(190px,27vw,330px);object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .3s}
-.photo-button:hover img{transform:scale(1.035);filter:saturate(1.06)}
-.photo-caption{display:flex;justify-content:space-between;gap:12px;padding:9px 2px 0;font:10px 'DM Mono',monospace;letter-spacing:.05em;color:var(--muted)}
-.photo-caption span:last-child{color:#9a8b7d}
-.lightbox{width:min(1000px,calc(100% - 28px));max-width:none;max-height:calc(100% - 28px);padding:12px;border:1px solid #e8e5dd;border-radius:12px;background:#fcfcfa;box-shadow:0 24px 90px #0005}
-.lightbox::backdrop{background:rgba(24,24,22,.82);backdrop-filter:blur(5px)}
-.lightbox img{display:block;width:100%;max-height:calc(100vh - 105px);object-fit:contain;border-radius:6px;background:#efeee9}
-.lightbox-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 3px 1px}
-.lightbox-bar p{margin:0;font:11px 'DM Mono',monospace;color:var(--muted)}
-.lightbox-close{border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 13px;font:11px 'DM Mono',monospace;cursor:pointer;color:var(--ink)}
-@media(max-width:600px){.visual-intro{display:block;margin:20px 0 28px}.visual-count{margin-top:18px}.timeline{padding-left:19px}.log-entry:before{left:-25px}.log-entry summary{padding:17px 15px}.log-title{font-size:21px}.log-content{padding:0 14px 17px}.photo-grid{grid-template-columns:1fr;gap:18px}.photo-button img{height:auto;max-height:420px;object-fit:contain}.log-sub{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Image-only visual journal */
+.visual-stage{min-height:76vh;display:grid;place-items:center;position:relative;overflow:hidden;padding:5vh 12px 9vh}
+.photo-deck{position:relative;width:min(78vw,430px);height:min(68vh,510px);min-height:350px;cursor:pointer;perspective:1200px;isolation:isolate;outline:none}
+.deck-card{position:absolute;inset:0;padding:9px;background:#fff;border:1px solid #e7e2d9;box-shadow:0 22px 55px #28231c25;border-radius:3px;transition:transform .65s cubic-bezier(.2,.75,.2,1),box-shadow .5s;overflow:hidden}
+.deck-card img{width:100%;height:100%;display:block;object-fit:cover}
+.deck-card:nth-child(1){transform:rotate(-11deg) translate(-13%,4%) scale(.91);z-index:1}
+.deck-card:nth-child(2){transform:rotate(8deg) translate(12%,1%) scale(.94);z-index:2}
+.deck-card:nth-child(3){transform:rotate(-4deg) translate(-4%,-1%) scale(.98);z-index:3}
+.deck-card:nth-child(4){transform:rotate(2deg);z-index:4}
+.photo-deck:hover .deck-card:nth-child(1){transform:rotate(-15deg) translate(-20%,2%) scale(.91)}
+.photo-deck:hover .deck-card:nth-child(2){transform:rotate(12deg) translate(19%,0) scale(.94)}
+.photo-deck:hover .deck-card:nth-child(3){transform:rotate(-7deg) translate(-8%,-2%) scale(.98)}
+.photo-deck:hover .deck-card:nth-child(4){transform:rotate(4deg) translate(2%,-2%)}
+.photo-deck:focus-visible{outline:2px solid var(--accent);outline-offset:18px}
+.deck-card:after{content:"";position:absolute;left:9px;right:9px;bottom:-34px;height:32px;background:linear-gradient(180deg,#fff8,transparent);transform:scaleY(-1);opacity:.45;filter:blur(2px)}
+.gallery-overlay{position:fixed;inset:0;z-index:1000;background:rgba(22,22,20,.88);backdrop-filter:blur(12px);display:none;overflow:auto;padding:clamp(16px,4vw,48px)}
+.gallery-overlay.open{display:block;animation:fadeIn .25s ease}
+.gallery-top{display:flex;justify-content:flex-end;margin:0 auto 20px;max-width:1200px}
+.gallery-close{border:1px solid #ffffff55;color:#fff;background:#ffffff12;border-radius:30px;padding:10px 17px;font:11px 'DM Mono',monospace;cursor:pointer}
+.gallery-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gallery-tile{position:relative;display:block;padding:7px;border:1px solid #ffffff25;background:#ffffff12;border-radius:3px;cursor:zoom-in;overflow:hidden;transition:transform .35s,background .35s}
+.gallery-tile:nth-child(3n+1){transform:rotate(-1.5deg)}
+.gallery-tile:nth-child(3n){transform:rotate(1.2deg)}
+.gallery-tile:hover{transform:translateY(-5px) rotate(0) scale(1.015);background:#fff2}
+.gallery-tile img{display:block;width:100%;height:clamp(170px,23vw,310px);object-fit:cover}
+.photo-viewer{position:fixed;inset:0;z-index:1100;background:#111e;display:none;place-items:center;padding:24px;cursor:zoom-out}
+.photo-viewer.open{display:grid}
+.photo-viewer img{max-width:min(94vw,1300px);max-height:88vh;object-fit:contain;box-shadow:0 20px 80px #0008}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.visual-stage{min-height:75vh;padding:8vh 10px}.photo-deck{width:min(76vw,340px);height:54vh;min-height:320px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery-tile{padding:4px}.gallery-tile img{height:clamp(140px,34vw,230px)}}
+@media(max-width:420px){.gallery-grid{grid-template-columns:1fr}.gallery-tile img{height:auto;max-height:65vh;object-fit:contain}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <header class="site-header"><a class="wordmark" href="index.html">Hemanth Naik<span>.</span></a><nav><a href="about.html">About</a><a href="in-progress.html">./progress</a><a href="writings/">NewsLog()</a><a href="cyberlog.html">CyberLog()</a><a href="photography.html" aria-current="page">Visual.log</a><a href="scrapbook.html">scrapbook.db</a><a href="connect.html">ssh.connect()</a></nav></header>
-<main class="page">
-<a class="back-home" href="index.html">← Home</a>
-<p class="eyebrow">THROUGH A LENS · PERSONAL ARCHIVE</p>
-<h1>Visual.log</h1>
-<div class="visual-intro">
-<p class="lead">A living visual journal of places, people, conversations and small details worth keeping. Open a log to explore its frames; select any photograph to view it up close.</p>
-<span class="visual-count">10 FRAMES · 2026 ARCHIVE</span>
-</div>
-<div class="timeline" aria-label="Visual log timeline">
-<section class="log-entry"><details>
-<summary><span><span class="log-date">01 January 2026</span><span class="log-title">A day in frames</span><span class="log-sub">Two photographs from the archive</span></span><span class="log-toggle">EXPLORE</span></summary>
-<div class="log-content"><div class="photo-grid">
-<figure class="photo-card"><button class="photo-button" data-full="assets/photo_2026-01-01_11-44-56.jpg" data-caption="01 January 2026 · Frame 01" aria-label="View photograph, 1 January 2026"><img src="assets/photo_2026-01-01_11-44-56.jpg" alt="Visual journal photograph from 1 January 2026" loading="lazy"></button><figcaption class="photo-caption"><span>FRAME 01</span><span>01 JAN 2026</span></figcaption></figure>
-<figure class="photo-card"><button class="photo-button" data-full="assets/photo_2026-01-01_11-45-06.jpg" data-caption="01 January 2026 · Frame 02" aria-label="View photograph, 1 January 2026"><img src="assets/photo_2026-01-01_11-45-06.jpg" alt="Visual journal photograph from 1 January 2026" loading="lazy"></button><figcaption class="photo-caption"><span>FRAME 02</span><span>01 JAN 2026</span></figcaption></figure>
-</div></div></details></section>
-<section class="log-entry"><details>
-<summary><span><span class="log-date">21 February 2026</span><span class="log-title">Places &amp; perspectives</span><span class="log-sub">Two photographs from the archive</span></span><span class="log-toggle">EXPLORE</span></summary>
-<div class="log-content"><div class="photo-grid">
-<figure class="photo-card"><button class="photo-button" data-full="assets/photo_2026-02-21_23-30-21.jpg" data-caption="21 February 2026 · Frame 03" aria-label="View photograph, 21 February 2026"><img src="assets/photo_2026-02-21_23-30-21.jpg" alt="Visual journal photograph from 21 February 2026" loading="lazy"></button><figcaption class="photo-caption"><span>FRAME 03</span><span>21 FEB 2026</span></figcaption></figure>
-<figure class="photo-card"><button class="photo-button" data-full="assets/photo_2026-02-21_23-30-23.jpg" data-caption="21 February 2026 · Frame 04" aria-label="View photograph, 21 February 2026"><img src="assets/photo_2026-02-21_23-30-23.jpg" alt="Visual journal photograph from 21 February 2026" loading="lazy"></button><figcaption class="photo-caption"><span>FRAME 04</span><span>21 FEB 2026</span></figcaption></figure>
-</div></div></details></section>
-<section class="log-entry"><details>
-<summary><span><span class="log-date">04 November 2026</span><span class="log-title">A moment to remember</span><span class="log-sub">One photograph from the archive</span></span><span class="log-toggle">EXPLORE</span></summary>
-<div class="log-content"><div class="photo-grid">
-<figure class="photo-card"><button class="photo-button" data-full="assets/photo_2026-11-04_05-55-48.jpg" data-caption="04 November 2026 · Frame 05" aria-label="View photograph, 4 November 2026"><img src="assets/photo_2026-11-04_05-55-48.jpg" alt="Visual journal photograph from 4 November 2026" loading="lazy"></button><figcaption class="photo-caption"><span>FRAME 05</span><span>04 NOV 2026</span></figcaption></figure>
-</div></div></details></section>
-<section class="log-entry"><details>
-<summary><span><span class="log-date">04 December 2026</span><span class="log-title">Gathered moments</span><span class="log-sub">One photograph from the archive</span></span><span class="log-toggle">EXPLORE</span></summary>
-<div class="log-content"><div class="photo-grid">
-<figure class="photo-card"><button class="photo-button" data-full="assets/photo_2026-12-04_16-20-08.jpg" data-caption="04 December 2026 · Frame 06" aria-label="View photograph, 4 December 2026"><img src="assets/photo_2026-12-04_16-20-08.jpg" alt="Visual journal photograph from 4 December 2026" loading="lazy"></button><figcaption class="photo-caption"><span>FRAME 06</span><span>04 DEC 2026</span></figcaption></figure>
-</div></div></details></section>
-<section class="log-entry"><details>
-<summary><span><span class="log-date">20 December 2026</span><span class="log-title">People, ideas &amp; places</span><span class="log-sub">Three photographs from the archive</span></span><span class="log-toggle">EXPLORE</span></summary>
-<div class="log-content"><div class="photo-grid">
-<figure class="photo-card"><button class="photo-button" data-full="assets/photo_2026-12-20_13-16-06.jpg" data-caption="20 December 2026 · Frame 07" aria-label="View photograph, 20 December 2026"><img src="assets/photo_2026-12-20_13-16-06.jpg" alt="Visual journal photograph from 20 December 2026" loading="lazy"></button><figcaption class="photo-caption"><span>FRAME 07</span><span>20 DEC 2026</span></figcaption></figure>
-<figure class="photo-card"><button class="photo-button" data-full="assets/photo_2026-12-20_13-16-09.jpg" data-caption="20 December 2026 · Frame 08" aria-label="View photograph, 20 December 2026"><img src="assets/photo_2026-12-20_13-16-09.jpg" alt="Visual journal photograph from 20 December 2026" loading="lazy"></button><figcaption class="photo-caption"><span>FRAME 08</span><span>20 DEC 2026</span></figcaption></figure>
-<figure class="photo-card"><button class="photo-button" data-full="assets/photo_2026-12-20_13-20-22.jpg" data-caption="20 December 2026 · Frame 10" aria-label="View photograph, 20 December 2026"><img src="assets/photo_2026-12-20_13-20-22.jpg" alt="Visual journal photograph from 20 December 2026" loading="lazy"></button><figcaption class="photo-caption"><span>FRAME 10</span><span>20 DEC 2026</span></figcaption></figure>
-</div></div></details></section>
-</div>
+<main class="visual-stage">
+  <div class="photo-deck" id="photoDeck" role="button" tabindex="0" aria-label="Open all photographs">
+    <div class="deck-card"><img src="assets/photo_2026-12-20_13-16-06.jpg" alt="" fetchpriority="high"></div>
+    <div class="deck-card"><img src="assets/photo_2026-02-21_23-30-23.jpg" alt=""></div>
+    <div class="deck-card"><img src="assets/photo_2026-12-20_13-16-09.jpg" alt=""></div>
+    <div class="deck-card"><img src="assets/photo_2026-12-20_13-16-23.jpg" alt=""></div>
+  </div>
 </main>
-<footer><span>© Hemanth Naik</span><span><a href="index.html">Home</a></span></footer>
-<dialog class="lightbox" id="photoViewer" aria-label="Photograph viewer">
-<img id="viewerImage" src="" alt="Selected photograph">
-<div class="lightbox-bar"><p id="viewerCaption">VISUAL.LOG</p><button class="lightbox-close" id="closeViewer" type="button">CLOSE ✕</button></div>
-</dialog>
+<section class="gallery-overlay" id="galleryOverlay" aria-label="All photographs">
+  <div class="gallery-top"><button class="gallery-close" id="galleryClose" type="button">CLOSE ✕</button></div>
+  <div class="gallery-grid">
+    <button class="gallery-tile" data-image="assets/photo_2026-01-01_11-44-56.jpg"><img src="assets/photo_2026-01-01_11-44-56.jpg" alt="Photograph 1" loading="lazy"></button>
+    <button class="gallery-tile" data-image="assets/photo_2026-01-01_11-45-06.jpg"><img src="assets/photo_2026-01-01_11-45-06.jpg" alt="Photograph 2" loading="lazy"></button>
+    <button class="gallery-tile" data-image="assets/photo_2026-02-21_23-30-21.jpg"><img src="assets/photo_2026-02-21_23-30-21.jpg" alt="Photograph 3" loading="lazy"></button>
+    <button class="gallery-tile" data-image="assets/photo_2026-02-21_23-30-23.jpg"><img src="assets/photo_2026-02-21_23-30-23.jpg" alt="Photograph 4" loading="lazy"></button>
+    <button class="gallery-tile" data-image="assets/photo_2026-11-04_05-55-48.jpg"><img src="assets/photo_2026-11-04_05-55-48.jpg" alt="Photograph 5" loading="lazy"></button>
+    <button class="gallery-tile" data-image="assets/photo_2026-12-04_16-20-08.jpg"><img src="assets/photo_2026-12-04_16-20-08.jpg" alt="Photograph 6" loading="lazy"></button>
+    <button class="gallery-tile" data-image="assets/photo_2026-12-20_13-16-06.jpg"><img src="assets/photo_2026-12-20_13-16-06.jpg" alt="Photograph 7" loading="lazy"></button>
+    <button class="gallery-tile" data-image="assets/photo_2026-12-20_13-16-09.jpg"><img src="assets/photo_2026-12-20_13-16-09.jpg" alt="Photograph 8" loading="lazy"></button>
+    <button class="gallery-tile" data-image="assets/photo_2026-12-20_13-16-23.jpg"><img src="assets/photo_2026-12-20_13-16-23.jpg" alt="Photograph 9" loading="lazy"></button>
+    <button class="gallery-tile" data-image="assets/photo_2026-12-20_13-20-22.jpg"><img src="assets/photo_2026-12-20_13-20-22.jpg" alt="Photograph 10" loading="lazy"></button>
+  </div>
+</section>
+<div class="photo-viewer" id="photoViewer" role="button" tabindex="0" aria-label="Close photograph"><img id="viewerImage" src="" alt="Selected photograph"></div>
 <script>
-(()=>{const dialog=document.getElementById('photoViewer'),image=document.getElementById('viewerImage'),caption=document.getElementById('viewerCaption');
-document.querySelectorAll('.photo-button').forEach(button=>button.addEventListener('click',()=>{image.src=button.dataset.full;caption.textContent=button.dataset.caption;dialog.showModal()}));
-document.getElementById('closeViewer').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
-dialog.addEventListener('close',()=>{image.src=''});
+(()=>{const deck=document.getElementById('photoDeck'),gallery=document.getElementById('galleryOverlay'),viewer=document.getElementById('photoViewer'),viewImg=document.getElementById('viewerImage');
+const openGallery=()=>{gallery.classList.add('open');document.body.style.overflow='hidden'};
+const closeGallery=()=>{gallery.classList.remove('open');document.body.style.overflow=''};
+deck.addEventListener('click',openGallery);deck.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGallery()}});
+document.getElementById('galleryClose').addEventListener('click',closeGallery);
+gallery.addEventListener('click',e=>{if(e.target===gallery)closeGallery()});
+document.querySelectorAll('.gallery-tile').forEach(tile=>tile.addEventListener('click',()=>{viewImg.src=tile.dataset.image;viewer.classList.add('open')}));
+const closeViewer=()=>{viewer.classList.remove('open');viewImg.src=''};
+viewer.addEventListener('click',closeViewer);viewer.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();closeViewer()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeViewer();closeGallery()}});
 })();
 </script>
 <script data-goatcounter="https://hemanth2403.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
