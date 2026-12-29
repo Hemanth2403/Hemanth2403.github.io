@@ -4,7 +4,7 @@
 const OWNER="Hemanth2403", REPO="Hemanth2403.github.io", BRANCH="main", ALLOWED="Hemanth2403";
 const COOKIE="hn_admin_session";
 function cors(origin){return {"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Credentials":"true","Vary":"Origin","Access-Control-Allow-Headers":"Content-Type","Access-Control-Allow-Methods":"GET,POST,PUT,OPTIONS"}}
-function cookie(v,maxAge){return COOKIE+"="+v+"; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age="+maxAge}
+function cookie(v,maxAge){return COOKIE+"="+v+"; HttpOnly; Secure; SameSite=None; Path=/; Max-Age="+maxAge}
 function getCookie(req){return (req.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="))?.slice(COOKIE.length+1)}
 async function json(data,status=200,headers={}){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json",...headers}})}
 async function gh(path,token,opts={}){return fetch("https://api.github.com"+path,{...opts,headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28","User-Agent":"Hemanth-Website-CMS",...(opts.headers||{})}})}
