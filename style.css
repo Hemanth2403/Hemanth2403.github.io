@@ -319,3 +319,13 @@ footer a:hover{color:var(--accent)}
 .home-cyberlog-description{font-size:13px;line-height:1.7;color:#171717!important;max-width:620px}
 .home-cyberlog-arrow{margin-top:auto;padding-top:8px;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.08em;color:#171717!important}
 @media(max-width:600px){.home-cyberlog{margin-top:24px}.home-cyberlog-heading{align-items:flex-start;flex-direction:column;gap:6px}.home-cyberlog-item{min-height:160px;padding:19px}.home-cyberlog-heading h2{font-size:23px}}
+
+
+/* Center the text wordmark on tablet and mobile screens. */
+@media (max-width: 900px){
+  .site-header{align-items:center}
+  .wordmark{display:block;width:100%;text-align:center}
+}
+@media (min-width:601px) and (max-width:900px){
+  .site-header{flex-direction:column}
+}
