@@ -285,3 +285,113 @@ footer a:hover{color:var(--accent)}
   .cyberlog-card-list .article-card-summary h2{font-size:1.15rem}
   .cyberlog-card-list .article-card-summary .card-excerpt{font-size:14px}
 }
+
+
+/* Scrapbook: inclined book covers with a lift-and-reveal bookshelf interaction. */
+.scrapbook-book-row{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:clamp(28px,7vw,76px);
+  min-height:390px;
+  padding:42px 22px 0;
+  margin:12px 0 0;
+  border-bottom:10px solid #d8d1c6;
+  border-radius:2px 2px 5px 5px;
+  background:linear-gradient(to bottom,transparent calc(100% - 10px),#eeeae2 calc(100% - 10px));
+}
+.scrapbook-book{
+  position:relative;
+  width:min(34%,220px);
+  min-width:0;
+  margin:0 0 10px;
+  transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .35s;
+  transform:rotate(-4deg);
+  transform-origin:50% 100%;
+}
+.scrapbook-book:nth-child(even){transform:rotate(4deg)}
+.scrapbook-book-trigger{
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:inherit;
+  text-align:center;
+  cursor:pointer;
+  font:inherit;
+}
+.scrapbook-cover-wrap{
+  display:block;
+  padding:7px;
+  background:#f5f1e9;
+  box-shadow:3px 7px 16px rgba(35,34,30,.16),inset 0 0 0 1px rgba(80,70,55,.12);
+  transition:transform .4s ease,box-shadow .4s ease;
+}
+.scrapbook-book img{
+  display:block;
+  width:100%;
+  height:255px;
+  object-fit:contain;
+  background:#f2f1ed;
+  box-shadow:none;
+}
+.scrapbook-book-caption{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  padding:11px 2px 0;
+  line-height:1.4;
+}
+.scrapbook-book-caption strong{
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  font-weight:500;
+}
+.scrapbook-book-caption small{
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:.04em;
+  color:var(--muted);
+}
+.scrapbook-book-trigger:focus-visible{outline:2px solid var(--accent);outline-offset:7px}
+.scrapbook-book.is-selected{
+  z-index:2;
+  transform:translateY(-42px) rotate(-9deg) scale(1.07);
+  filter:drop-shadow(0 16px 12px rgba(35,34,30,.14));
+}
+.scrapbook-book.is-selected .scrapbook-cover-wrap{
+  box-shadow:8px 16px 28px rgba(35,34,30,.2),inset 0 0 0 1px rgba(80,70,55,.12);
+}
+.scrapbook-book-detail{
+  position:absolute;
+  z-index:4;
+  top:calc(100% + 16px);
+  left:50%;
+  width:min(290px,75vw);
+  padding:16px 18px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fffefa;
+  box-shadow:0 12px 32px rgba(35,34,30,.1);
+  text-align:left;
+  transform:translateX(-50%);
+  animation:scrapbookReveal .28s ease both;
+}
+.scrapbook-book-detail p{margin:5px 0 10px;font-size:13px;line-height:1.7}
+.scrapbook-book-detail .meta{font-size:9px;margin:0}
+.scrapbook-book-detail a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.scrapbook-hint{text-align:center;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important;margin:18px 0 0}
+@keyframes scrapbookReveal{
+  from{opacity:0;transform:translate(-50%,10px)}
+  to{opacity:1;transform:translate(-50%,0)}
+}
+@media(max-width:600px){
+  .scrapbook-book-row{gap:20px;padding:32px 8px 0;min-height:315px}
+  .scrapbook-book{width:44%}
+  .scrapbook-book img{height:190px}
+  .scrapbook-book-caption strong{font-size:13px}
+  .scrapbook-book-caption small{font-size:8px}
+  .scrapbook-book.is-selected{transform:translateY(-28px) rotate(-8deg) scale(1.04)}
+  .scrapbook-book-detail{width:min(260px,82vw);top:calc(100% + 12px);padding:13px}
+}
