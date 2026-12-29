@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Intelligent API Security Fabric: a personal project note by Hemanth Naik.">
+<meta name="author" content="Hemanth Naik"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://hemanth2403.github.io/projects/intelligent-api-security-fabric.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Hemanth Naik"><meta property="og:title" content="Intelligent API Security Fabric — Hemanth Naik"><meta property="og:description" content="A closer look at what it means to protect financial APIs when identity, access and trust must be verified at every step."><meta property="og:url" content="https://hemanth2403.github.io/projects/intelligent-api-security-fabric.html">
+<title>Intelligent API Security Fabric — Hemanth Naik</title><link rel="stylesheet" href="../style.css?v=project-journal-1">
+<style>.article-page{max-width:780px;margin:auto;padding:40px 24px 70px}.article-deck{font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.6;color:#66685f;margin:1.25rem 0 2rem}.article-card-body p{line-height:1.9;margin:0 0 1.3rem}.article-card-body h2{margin:2.3rem 0 .8rem;font-size:1.35rem}.article-byline{font-size:.9rem;color:#777;margin:0 0 2rem}.article-end{border-top:1px solid #e5e5e5;margin-top:2.5rem;padding-top:1.25rem;color:#666}@media(max-width:600px){.article-page{padding:26px 18px 50px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Intelligent API Security Fabric","author":{"@type":"Person","name":"Hemanth Naik","url":"https://hemanth2403.github.io/"},"datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://hemanth2403.github.io/projects/intelligent-api-security-fabric.html","description":"A closer look at what it means to protect financial APIs when identity, access and trust must be verified at every step."}</script>
+</head><body><main class="article-page">
+<a class="back-home" href="../about.html">← Back to About</a>
+<p class="eyebrow">PROJECT NOTES · API SECURITY · ZERO TRUST</p><h1>Intelligent API Security Fabric</h1>
+<p class="article-deck">A closer look at what it means to protect financial APIs when identity, access and trust must be verified at every step.</p><p class="article-byline">A project journal by <strong>Hemanth Naik</strong></p>
+<article class="article-card-body"><p>Financial services increasingly depend on APIs to connect applications, partners and customer-facing systems. Those connections make digital services more flexible, but they also create security questions that cannot be answered by checking a network boundary alone. An API may be reachable and still be accessed by the wrong identity, with excessive permissions or in an unexpected context.</p>
+<h2>Starting with a simple question</h2>
+<p>The idea behind Intelligent API Security Fabric is to explore how Zero Trust principles can be applied to financial API environments. Rather than assuming that a request is safe because it comes from a familiar network or application, the approach starts by asking whether the identity, client, request and access context can be trusted.</p>
+<h2>Making identity part of the connection</h2>
+<p>One area of exploration is mutual TLS (mTLS), where both sides of a connection authenticate using certificates. For financial APIs, this can provide a stronger foundation for identifying communicating services than relying on a server certificate alone. The project also looks at certificate-bound access tokens and the role of OAuth mutual-TLS client authentication, including the ideas described in RFC 8705.</p>
+<h2>From access to visibility</h2>
+<p>Authentication is only one part of the picture. Security teams also need to understand what happens after an API request is accepted. That means thinking about useful telemetry: who made the request, which service was involved, what resource was accessed, whether the request matched expected behaviour and what signals should be available for investigation.</p>
+<p>A security-monitoring layer can bring these events into a common view, helping analysts connect API activity with identity, endpoint and application context. The aim is not to generate alerts for every unusual request, but to make meaningful patterns easier to identify and investigate.</p>
+<h2>Why the financial-services context matters</h2>
+<p>Payment and banking workflows can involve sensitive information, high-value transactions and multiple organisations. Controls therefore need to consider more than whether an API is technically available. They should also address least-privilege access, credential lifecycle, rate and behaviour monitoring, secure logging, data minimisation and clear accountability between participating services.</p>
+<h2>What this project is teaching me</h2>
+<p>The central lesson is that API security is not a single gateway or authentication setting. It is a connected discipline involving identity, cryptographic trust, authorisation, observability and incident response. Exploring these pieces together has helped me think about security architecture from both an engineering and a security-operations perspective.</p>
+<p>Intelligent API Security Fabric is an exploration of that connected approach: making financial API interactions more verifiable, visible and easier to govern.</p></article>
+<p class="article-end">Part of my ongoing project and learning journal.</p>
+<footer><a href="../about.html">← Back to About</a></footer></main>
+<script data-goatcounter="https://hemanth2403.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
