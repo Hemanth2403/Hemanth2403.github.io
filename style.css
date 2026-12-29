@@ -355,7 +355,7 @@ footer a:hover{color:var(--accent)}
   align-items:flex-start;
   width:100%;
   min-height:170px;
-  margin:0 0:18px;
+  margin:0 0 18px;
   padding:22px 24px;
   border:1px solid #dcdad3;
   border-radius:10px;
