@@ -31,10 +31,49 @@
 <body><div id="home-intro-motion" aria-hidden="true"><div class="wire-sphere"><span class="longitude-a"></span><span class="longitude-b"></span><span class="longitude-c"></span><span class="latitude-a"></span><span class="latitude-b"></span><span class="equator"></span></div></div><header class="site-header"><a class="wordmark" href="index.html">Hemanth Naik<span>.</span></a><nav><a href="about.html">About</a><a href="in-progress.html">./progress</a><a href="writings/">NewsLog()</a><a href="cyberlog.html">CyberLog()</a><a href="photography.html">Visual.log</a><a href="scrapbook.html">scrapbook.db</a><a href="connect.html">ssh.connect()</a></nav></header>
 <main class="home"><div class="home-layout"><div class="home-portrait"><img src="assets/hemanth-home-new.webp?v=2" alt="Hemanth Naik in a white shirt, seated in a car"></div><div class="home-content"><p class="eyebrow">A PERSONAL CORNER OF THE INTERNET</p><h1>Hello, I’m <span id="name-rotation" aria-live="polite">Hemanth</span>.</h1><p class="intro">A curious mind, learning as I go. A space for cybersecurity, public service, ideas, photographs and moments worth remembering.</p><section class="home-cyberlog" aria-labelledby="home-cyberlog-title">
 <div class="home-cyberlog-heading"><div><h2 id="home-cyberlog-title">Latest from CyberLog().</h2></div><a href="cyberlog.html">All CyberLog() posts ↗</a></div>
-<a class="home-cyberlog-item" href="cyberlog/articles/maybank-singapore-web-banking-incident.html"><span class="home-cyberlog-date">29 DEC 2026 · GLOBAL</span><span class="home-cyberlog-title">Maybank restricts Singapore web banking after cyber incident</span><span class="home-cyberlog-description">Maybank restricted web-banking access after unauthorised transfers. A closer look at containment, transaction monitoring and customer protection.</span><span class="home-cyberlog-arrow">READ THE ANALYSIS&nbsp; ↗</span></a>
+<div id="home-cyberlog-latest" aria-live="polite"></div>
 </section><div class="home-links"><a href="about.html">A little about me <span>↗</span></a><a href="in-progress.html">What’s in progress <span>↗</span></a><a href="writings/">NewsLog() <span>↗</span></a><a href="cyberlog.html">Cybersecurity notes & threat insights <span>↗</span></a><a href="photography.html">Frames along the way <span>↗</span></a><a href="scrapbook.html">Bits worth keeping <span>↗</span></a><a href="connect.html">Find me around the web <span>↗</span></a></div></div></div></main>
 <footer><span>© <span id="year">2026</span> Hemanth Naik</span><span>Made slowly, with curiosity.</span></footer><script>const introMotion=document.getElementById('home-intro-motion');if(introMotion){window.setTimeout(()=>introMotion.classList.add('is-done'),2200);window.setTimeout(()=>introMotion.remove(),2700)}document.getElementById('year').textContent=new Date().getFullYear();const names=['Hemanth','హేమంత్','हेमंत','ஹேமந்த்','ಹೇಮಂತ್','ഹേമന്ത്','હેમંત'];let nameIndex=0;setInterval(()=>{nameIndex=(nameIndex+1)%names.length;document.getElementById('name-rotation').textContent=names[nameIndex]},2000)</script>
 <!-- GoatCounter analytics -->
 <script data-goatcounter="https://hemanth2403.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
+<script>
+(async function(){
+  const target=document.getElementById('home-cyberlog-latest');
+  if(!target)return;
+  try{
+    const response=await fetch('cyberlog.html?latest='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw new Error('CyberLog page unavailable');
+    const page=new DOMParser().parseFromString(await response.text(),'text/html');
+    const story=page.querySelector('.cyberlog-card-list > a.article-card');
+    if(!story)throw new Error('No CyberLog articles found');
+    const link=document.createElement('a');
+    link.className='home-cyberlog-item';
+    link.href=new URL(story.getAttribute('href'),window.location.href).href;
+    const eyebrow=story.querySelector('.eyebrow');
+    const title=story.querySelector('h2');
+    const excerpt=story.querySelector('.card-excerpt');
+    const date=document.createElement('span');
+    date.className='home-cyberlog-date';
+    date.textContent=eyebrow?eyebrow.textContent.trim():'LATEST CYBERLOG STORY';
+    const heading=document.createElement('span');
+    heading.className='home-cyberlog-title';
+    heading.textContent=title?title.textContent.trim():'Latest CyberLog story';
+    const description=document.createElement('span');
+    description.className='home-cyberlog-description';
+    description.textContent=excerpt?excerpt.textContent.trim():'Read the latest cybersecurity analysis.';
+    const action=document.createElement('span');
+    action.className='home-cyberlog-arrow';
+    action.textContent='READ THE ANALYSIS  ↗';
+    link.append(date,heading,description,action);
+    target.replaceChildren(link);
+  }catch(error){
+    const fallback=document.createElement('a');
+    fallback.className='home-cyberlog-item';
+    fallback.href='cyberlog.html';
+    fallback.textContent='Visit CyberLog() for the latest cybersecurity stories ↗';
+    target.replaceChildren(fallback);
+  }
+})();
+</script>
 </body></html>
