@@ -13,17 +13,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hello, I’m Hemanth.">
 <meta name="twitter:description" content="Cybersecurity news, cyber attack analysis, threat intelligence, incident response and digital forensics by Hemanth Naik."><title>Hemanth Naik | Cybersecurity, UPSC, Books &amp; Knowledge</title><link rel="stylesheet" href="style.css?v=footer-centered-2"><style>
-#home-intro-motion{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fff;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#home-intro-motion{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fff;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}
 #home-intro-motion.is-done{opacity:0;visibility:hidden;pointer-events:none}
-#home-intro-motion .motion-orbit{position:relative;width:42px;height:42px;border:1px solid #dedede;border-radius:50%;animation:home-orbit-spin .9s linear infinite}
-#home-intro-motion .motion-orbit:before{content:"";position:absolute;width:7px;height:7px;top:-3.5px;left:calc(50% - 3.5px);border-radius:50%;background:#171717}
-#home-intro-motion .motion-orbit:after{content:"";position:absolute;inset:7px;border:1px solid #e8e8e8;border-radius:50%}
-@keyframes home-orbit-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#home-intro-motion .motion-orbit{animation-duration:1.8s}#home-intro-motion{transition:none}}
+#home-intro-motion .wire-sphere{position:relative;width:62px;height:62px;transform-style:preserve-3d;animation:sphere-turn 2.2s cubic-bezier(.45,0,.55,1) infinite}
+#home-intro-motion .wire-sphere span{position:absolute;display:block;box-sizing:border-box;border:1px solid #242424;border-radius:50%;inset:0}
+#home-intro-motion .wire-sphere .longitude-a{transform:rotateY(35deg)}
+#home-intro-motion .wire-sphere .longitude-b{transform:rotateY(70deg)}
+#home-intro-motion .wire-sphere .longitude-c{transform:rotateY(110deg)}
+#home-intro-motion .wire-sphere .latitude-a{transform:rotateX(58deg)}
+#home-intro-motion .wire-sphere .latitude-b{transform:rotateX(-58deg)}
+#home-intro-motion .wire-sphere .equator{transform:rotateX(90deg)}
+@keyframes sphere-turn{0%{transform:rotateX(-18deg) rotateY(0deg)}50%{transform:rotateX(18deg) rotateY(180deg)}100%{transform:rotateX(-18deg) rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){#home-intro-motion .wire-sphere{animation:none}#home-intro-motion{transition:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hemanth Naik","url":"https://hemanth2403.github.io/","jobTitle":"Cybersecurity Writer and Researcher","knowsAbout":["Cybersecurity","Cyber attacks","Global cyber news","Threat intelligence","Incident response","Digital forensics","Malware analysis","Security operations","Cybersecurity visual explainers","UPSC preparation","Governance","Public policy","History","Anthropology","Books and reading"] ,"affiliation":{"@type":"CollegeOrUniversity","name":"National Forensic Sciences University","url":"https://nfsu.ac.in/","parentOrganization":{"@type":"GovernmentOrganization","name":"Ministry of Home Affairs, Government of India"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Hemanth Naik","url":"https://hemanth2403.github.io/","description":"An independent knowledge blog by Hemanth Naik covering cybersecurity, global cyber news, UPSC, governance, books, reading and visual storytelling."}</script></head>
-<body><div id="home-intro-motion" aria-hidden="true"><span class="motion-orbit"></span></div><header class="site-header"><a class="wordmark" href="index.html">Hemanth Naik<span>.</span></a><nav><a href="about.html">About</a><a href="in-progress.html">./progress</a><a href="writings/">NewsLog()</a><a href="cyberlog.html">CyberLog()</a><a href="photography.html">Visual.log</a><a href="scrapbook.html">scrapbook.db</a><a href="connect.html">ssh.connect()</a></nav></header>
+<body><div id="home-intro-motion" aria-hidden="true"><div class="wire-sphere"><span class="longitude-a"></span><span class="longitude-b"></span><span class="longitude-c"></span><span class="latitude-a"></span><span class="latitude-b"></span><span class="equator"></span></div></div><header class="site-header"><a class="wordmark" href="index.html">Hemanth Naik<span>.</span></a><nav><a href="about.html">About</a><a href="in-progress.html">./progress</a><a href="writings/">NewsLog()</a><a href="cyberlog.html">CyberLog()</a><a href="photography.html">Visual.log</a><a href="scrapbook.html">scrapbook.db</a><a href="connect.html">ssh.connect()</a></nav></header>
 <main class="home"><div class="home-layout"><div class="home-portrait"><img src="assets/hemanth-home-new.webp?v=2" alt="Hemanth Naik in a white shirt, seated in a car"></div><div class="home-content"><p class="eyebrow">A PERSONAL CORNER OF THE INTERNET</p><h1>Hello, I’m <span id="name-rotation" aria-live="polite">Hemanth</span>.</h1><p class="intro">A curious mind, learning as I go. A space for cybersecurity, public service, ideas, photographs and moments worth remembering.</p><section class="home-cyberlog" aria-labelledby="home-cyberlog-title">
 <div class="home-cyberlog-heading"><div><h2 id="home-cyberlog-title">Latest from CyberLog().</h2></div><a href="cyberlog.html">All CyberLog() posts ↗</a></div>
 <a class="home-cyberlog-item" href="cyberlog/articles/maybank-singapore-web-banking-incident.html"><span class="home-cyberlog-date">29 DEC 2026 · GLOBAL</span><span class="home-cyberlog-title">Maybank restricts Singapore web banking after cyber incident</span><span class="home-cyberlog-description">Maybank restricted web-banking access after unauthorised transfers. A closer look at containment, transaction monitoring and customer protection.</span><span class="home-cyberlog-arrow">READ THE ANALYSIS&nbsp; ↗</span></a>
