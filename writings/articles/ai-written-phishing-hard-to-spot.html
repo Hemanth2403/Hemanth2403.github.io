@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An independent NewsLog analysis of AI-written phishing, behavioural verification, email authentication and the security controls organisations need.">
+<meta name="author" content="Hemanth Naik"><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://hemanth2403.github.io/writings/articles/ai-written-phishing-hard-to-spot.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Hemanth Naik"><meta property="og:title" content="AI-Written Phishing Is Getting Harder to Spot — Hemanth Naik"><meta property="og:description" content="When a phishing email reads perfectly, security decisions must move beyond spelling and grammar to identity, context and verification.">
+<meta property="og:url" content="https://hemanth2403.github.io/writings/articles/ai-written-phishing-hard-to-spot.html">
+<title>AI-Written Phishing Is Getting Harder to Spot — Hemanth Naik</title>
+<link rel="stylesheet" href="../../style.css?v=newslog-ai-phishing-1">
+<style>.article-page{max-width:780px;margin:auto;padding:40px 24px 70px}.article-deck{font-family:'Playfair Display',serif;font-size:1.25rem;line-height:1.6;color:#66685f;margin:1.25rem 0 2rem}.article-card-body{padding:0}.article-card-body p{line-height:1.85;margin:0 0 1.25rem}.article-card-body h2{margin:2.2rem 0 .8rem;font-size:1.35rem}.article-byline{font-size:.9rem;color:#777;margin:0 0 2rem}.article-source{border-top:1px solid #e5e5e5;padding-top:1rem;margin-top:2rem}@media(max-width:600px){.article-page{padding:26px 18px 50px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI-Written Phishing Is Getting Harder to Spot: The Defences Must Go Beyond Grammar","author":{"@type":"Person","name":"Hemanth Naik","url":"https://hemanth2403.github.io/"},"datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":"https://hemanth2403.github.io/writings/articles/ai-written-phishing-hard-to-spot.html","description":"An independent analysis of AI-assisted phishing and practical defensive controls."}</script>
+</head>
+<body><main class="article-page">
+<a class="back-home" href="../index.html">← Back to NewsLog()</a>
+<p class="eyebrow">CYBERSECURITY · SOCIAL ENGINEERING · 30 DEC 2026</p>
+<h1>AI-Written Phishing Is Getting Harder to Spot. The Defences Must Go Beyond Grammar.</h1>
+<p class="article-deck">When a malicious message is fluent, personalised and context-aware, spelling mistakes stop being a dependable warning sign. The stronger defence is to verify identity, intent and the action being requested.</p>
+<p class="article-byline">By <strong>Hemanth Naik</strong> · 5 min read</p>
+<article class="article-card-body">
+<p>For years, phishing awareness has taught people to look for poor grammar, unusual formatting and spelling mistakes. Those clues can still matter, but they are no longer enough. Generative AI makes it easier to produce polished messages, adapt tone and create convincing variations at scale. A message that looks professional can still be fraudulent.</p>
+
+<p>The more important change is not simply better-written email. It is the ability to make a fraudulent request feel relevant. Public information about an organisation, its employees, suppliers and ongoing work can be combined with a carefully written message to create a sense of familiarity. That can make an unexpected invoice, password-reset request or urgent instruction harder to question.</p>
+
+<h2>The signal has shifted from language to behaviour</h2>
+<p>A security team should not treat fluent writing as evidence of legitimacy, just as awkward writing should not be treated as proof of an attack. The useful questions are contextual: Was this request expected? Is the sender using a familiar channel? Does the reply address match? Is the destination domain correct? Does the request fit the person's role and normal approval process?</p>
+
+<p>Attackers may also use impersonation across channels, including fake support conversations, cloned voices or fabricated video. When a request involves money, credentials or sensitive information, a familiar voice or convincing message should not replace an independent verification step.</p>
+
+<h2>Build controls that do not depend on detecting AI text</h2>
+<p>Text classifiers and AI-detection tools may provide additional context, but they cannot reliably establish whether a message is malicious. Their output is probabilistic, and legitimate messages can be AI-assisted too. A robust programme should prioritise controls that remain useful regardless of how the message was written.</p>
+
+<p><strong>Email authentication:</strong> Configure SPF and DKIM correctly and enforce an appropriate DMARC policy. These measures help reduce domain spoofing, although they do not stop every form of impersonation or compromised-account abuse.</p>
+<p><strong>Phishing-resistant authentication:</strong> Prefer passkeys or security keys where supported. Strong authentication reduces the value of stolen passwords and makes credential-phishing attacks more difficult.</p>
+<p><strong>Identity and access controls:</strong> Apply least privilege, monitor unusual sign-ins and session activity, and make privileged actions harder to perform from an untrusted context.</p>
+<p><strong>Payment and account-change verification:</strong> Require independent confirmation for supplier bank-detail changes, urgent transfers and sensitive account modifications. Verification should use a known number or established contact channel—not the details supplied in the suspicious message.</p>
+<p><strong>Detection and reporting:</strong> Monitor sender reputation, lookalike domains, unusual reply-to addresses, suspicious links and abnormal message patterns. Make it easy for employees to report questionable messages and ensure reports reach a team that can investigate them.</p>
+
+<h2>Security awareness should rehearse decisions, not just visual clues</h2>
+<p>Training needs to move beyond examples containing obvious typos or suspicious formatting. Simulations should include polished, plausible messages and scenarios involving urgency, secrecy, credential entry, payment changes and unexpected attachments. The aim is to build a repeatable habit: pause, assess the request and verify it through a separate trusted channel.</p>
+
+<p>Employees should know exactly how to report a suspicious message and what happens after they report it. A reporting process that is slow, confusing or punitive discourages early warnings. A useful security culture makes reporting routine and treats it as part of protecting the organisation.</p>
+
+<h2>What an MDR or SOC team should look for</h2>
+<p>For monitoring and response teams, the email itself is only one part of the investigation. Analysts can correlate message headers, authentication results, sender and domain reputation, URL destinations, attachment behaviour, identity-provider events and endpoint telemetry. A seemingly harmless message becomes more significant when it is followed by an unusual sign-in, mailbox rule creation, suspicious process execution or an attempt to access sensitive resources.</p>
+
+<p>Response should be proportionate to the evidence. Depending on the incident, actions may include blocking malicious indicators, removing messages from affected mailboxes, revoking sessions, resetting credentials, isolating a device and checking for unauthorised forwarding rules or lateral activity. Preserving evidence and documenting the timeline are important for understanding scope and preventing recurrence.</p>
+
+<h2>AI raises the value of verification</h2>
+<p>There is no single detector that can identify every AI-written phishing attempt. Organisations need layered controls: authenticated identities, phishing-resistant sign-in, strong approval workflows, behavioural monitoring and employees who know how to verify unusual requests. AI-assisted detection can contribute signals, but it should not become the sole decision-maker.</p>
+
+<p>The practical lesson is straightforward: stop asking only whether an email looks suspicious. Ask whether the sender is authentic, whether the request is expected, whether the destination is trustworthy and whether the action has been independently verified. As fraudulent messages become more convincing, disciplined verification becomes more important—not less.</p>
+
+<p class="meta article-source">Source context · <a href="https://cybernews.com/press-releases/ai-written-phishing-is-getting-harder-to-spot-how-security-teams-and-users-can-fight-back/" target="_blank" rel="noopener noreferrer">Cybernews — “AI-Written Phishing Is Getting Harder to Spot: How Security Teams and Users Can Fight Back”</a>. The linked item is labelled by Cybernews as a third-party press release. This NewsLog article is independently written commentary, not a reproduction or endorsement of that release.</p>
+</article>
+<footer><a href="../index.html">Back to NewsLog()</a></footer>
+</main>
+<script data-goatcounter="https://hemanth2403.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
