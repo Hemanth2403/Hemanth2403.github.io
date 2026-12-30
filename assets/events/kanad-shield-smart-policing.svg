@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#06152e"/><stop offset=".52" stop-color="#073d72"/><stop offset="1" stop-color="#020b1d"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#00dfff" stop-opacity=".48"/><stop offset="1" stop-color="#00aaff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="shield" x2="0" y2="1"><stop stop-color="#35edff" stop-opacity=".25"/><stop offset="1" stop-color="#007bdb" stop-opacity=".04"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+ <filter id="neon"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/><circle cx="810" cy="420" r="390" fill="url(#glow)"/>
+<g stroke="#087cba" stroke-width="3" opacity=".5" fill="none"><path d="M0 150H240l80 80h170M1600 130h-230l-85 85h-140M0 310h210l80-80h180M1600 320h-210l-70-70h-160"/><path d="M80 90h150l35 35M1520 80h-150l-35 35"/></g>
+<g fill="#12d9ff"><circle cx="240" cy="150" r="7"/><circle cx="490" cy="230" r="6"/><circle cx="1360" cy="130" r="7"/><circle cx="1120" cy="215" r="6"/><circle cx="210" cy="310" r="6"/><circle cx="1390" cy="320" r="6"/></g>
+<!-- distant smart-city skyline -->
+<g fill="#07182d" stroke="#12669a" stroke-width="2" opacity=".96"><path d="M0 650h80v-95h45v95h36V520h55v130h50V570h70v80h55V490h58v160h48v-90h62v90h70v-125h55v125h70v-85h55v85h65v-150h58v150h65v-95h50v95h60v-125h54v125h75v-80h58v80h70v-160h60v160h70v-100h45v100h80v250H0z"/></g>
+<g fill="none" stroke="#1a9bd0" stroke-width="2" opacity=".42"><path d="M95 575v75m38-100v100m95-120v120m120-80v80m180-140v140m80-90v90m270-120v120m120-100v100m120-130v130m190-90v90m100-120v120"/></g>
+<!-- gateway silhouette -->
+<g fill="#061326" stroke="#c08b52" stroke-width="4" opacity=".9"><path d="M45 650v-90l30-25 30 25v90h-20v-50H65v50zM20 560h110l-10-18H30zM54 535v-18h42v18"/></g>
+<!-- radio tower -->
+<g stroke="#53c9ef" stroke-width="5" fill="none" opacity=".85"><path d="M1390 650l25-260 25 260M1400 545h30M1405 480h20M1395 420h40"/><circle cx="1415" cy="382" r="13"/></g>
+<!-- central holographic shield -->
+<path d="M800 150 1035 250v190c0 180-105 275-235 345-130-70-235-165-235-345V250z" fill="url(#shield)" stroke="#12dcff" stroke-width="8" filter="url(#neon)"/>
+<path d="M800 185 1000 270v170c0 155-87 240-200 305-113-65-200-150-200-305V270z" fill="none" stroke="#8df6ff" stroke-width="3" opacity=".8"/>
+<g fill="none" stroke="#26dfff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#neon)">
+<path d="M800 245v80l-65 40-60-30v-70l60-35M800 325l65 40 60-30v-70l-60-35M735 365h-70v80l65 35 70-40v-70M865 365h70v80l-65 35-70-40v-70M800 325v90M800 485v95M735 480l-55 65v65l80 45M865 480l55 65v65l-80 45"/>
+</g>
+<path d="M800 375l88 35v72c0 65-39 105-88 135-49-30-88-70-88-135v-72z" fill="#06335a" stroke="#7ff6ff" stroke-width="6" filter="url(#neon)"/>
+<path d="M760 470l28 28 55-65" fill="none" stroke="#b5fbff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- orbit platform -->
+<ellipse cx="800" cy="770" rx="390" ry="62" fill="none" stroke="#00cfff" stroke-width="5" opacity=".65" filter="url(#neon)"/><ellipse cx="800" cy="770" rx="280" ry="35" fill="none" stroke="#7cefff" stroke-width="3" opacity=".6"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#d8faff"><text x="800" y="850" font-size="34" letter-spacing="12" opacity=".9">SMART POLICING · CYBER INNOVATION</text></g>
+</svg>
